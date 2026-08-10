@@ -145,7 +145,7 @@ Unmanaged package install link: `[TBD — add package URL once created]`
 
 ## Installation
 
-You can install Agent Governor either from the unmanaged package or directly from source.
+You can install Agent Governor either directly from source or from the unmanaged package.
 
 > **Installation prerequisite — enable Messaging first.** Agent Governor includes
 > `AgentGovernorTrigger`, a trigger on the **`MessagingSession`** object. That object only
@@ -154,22 +154,7 @@ You can install Agent Governor either from the unmanaged package or directly fro
 > with a "no such entity `MessagingSession`" error. Enable Agentforce / MIAW in the target
 > org *before* you install.
 
-### Option A — Unmanaged package (recommended)
-
-1. Log in to your target org (sandbox or test environment recommended).
-2. Open the package install URL: `[TBD — add package URL once created]`
-3. Choose **Install for Admins Only** (you can broaden access later via the permission set).
-4. Approve the third-party access prompt if shown, and wait for the install to complete.
-
-> **Note — an unmanaged package cannot be upgraded.** Installing an unmanaged package places a
-> one-time copy of the metadata into the target org, which that org then owns outright. There
-> is no upgrade path: fixes and new versions **cannot be pushed** to orgs that already
-> installed it. To adopt a later release, an installer re-deploys from source (Option B) or
-> installs a freshly uploaded package. This is an accepted trade-off for an accelerator (the
-> code is meant to be adapted, not centrally maintained), but it's worth understanding before
-> you standardise on the package link.
-
-### Option B — Deploy from source (Salesforce CLI)
+### Option A — Deploy from source (Salesforce CLI)
 
 Requires [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) and a
 cloned copy of this repository.
@@ -184,6 +169,21 @@ sf project deploy start --source-dir force-app --target-org my-org --test-level 
 
 A one-click **Deploy to Salesforce** button will be added here once the repository is
 published: `[TBD]`
+
+### Option B — Unmanaged package
+
+1. Log in to your target org (sandbox or test environment recommended).
+2. Open the package install URL: `[TBD — add package URL once created]`
+3. Choose **Install for Admins Only** (you can broaden access later via the permission set).
+4. Approve the third-party access prompt if shown, and wait for the install to complete.
+
+> **Note — an unmanaged package cannot be upgraded.** Installing an unmanaged package places a
+> one-time copy of the metadata into the target org, which that org then owns outright. There
+> is no upgrade path: fixes and new versions **cannot be pushed** to orgs that already
+> installed it. To adopt a later release, an installer re-deploys from source (Option A) or
+> installs a freshly uploaded package. This is an accepted trade-off for an accelerator (the
+> code is meant to be adapted, not centrally maintained), but it's worth understanding before
+> you standardise on the package link.
 
 
 ## Post-Install Setup & Configuration

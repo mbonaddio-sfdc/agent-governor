@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Hour__c</fullName>
+    <description>The integer hour (0-23) when traffic is blocked.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>0-24 format. The hour the Agent stops showing (e.g., 17 for 5:00 PM). Must be LATER than Start Hour — a window like 9 to 17 means the Agent shows 9am up to (not including) 5pm. Overnight windows that cross midnight are not supported.</inlineHelpText>
+    <label>End Hour</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
